@@ -879,3 +879,9 @@
 (function(){function f(e){return e.target instanceof Element&&e.target.closest('input,textarea,select')}
 addEventListener('contextmenu',function(e){if(!f(e))e.preventDefault()});addEventListener('dragstart',function(e){if(!f(e))e.preventDefault()});
 addEventListener('keydown',function(e){var c=e.code,m=e.ctrlKey||e.metaKey;if(e.key==='F12'||(m&&(e.shiftKey||e.altKey)&&['KeyI','KeyJ','KeyC'].indexOf(c)>-1)||(m&&!e.shiftKey&&(c==='KeyU'||c==='KeyS'))){e.preventDefault();e.stopPropagation()}},true)})();
+
+/* 방문자 수: 열 때마다 1씩 더함(중복 포함). 날짜는 한국 시간 기준. 실제 주소에서만 셈 */
+(function(){var box=document.getElementById('visits');if(!box)return;if(location.hostname!=='crazyforyou2.github.io'){box.hidden=true;return}
+var day=new Date(Date.now()+324e5).toISOString().slice(0,10);
+function hit(k,c){return fetch('https://abacus.jasoncameron.dev/hit/yulbon-law-portfolio-b5812e5/'+k,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){if(!Number.isSafeInteger(d.value))throw 0;box.querySelector('[data-c='+c+']').textContent=d.value.toLocaleString('ko-KR')})}
+Promise.allSettled([hit('day-'+day,'today'),hit('total','total')]).then(function(o){if(o.every(function(x){return x.status==='rejected'}))box.hidden=true})})();
